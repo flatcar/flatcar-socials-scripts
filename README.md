@@ -29,15 +29,29 @@ CLI tool to scrape statistics from Flatcar social platforms and export them to C
 
 ## 📦 Installation
 
-We recommend using [pipx](https://pipx.pypa.io/) to install the CLI — it handles virtual environments automatically so the tool is available globally without polluting your system Python.
+Requires Python 3.12 or later and Git. Install
+[pipx](https://pipx.pypa.io/stable/how-to/install-pipx.html) first, then install
+the CLI without cloning this repository or activating a virtual environment:
 
 ```bash
-# Using pipx (recommended)
-pipx install git+https://github.com/flatcar/flatcar-socials-scripts.git
-
-# Or from a specific GitHub release
-pipx install https://github.com/flatcar/flatcar-socials-scripts/releases/download/v1.2.0/flatcar_socials_scripts-1.2.0-py3-none-any.whl
+pipx install --python python3 "git+https://github.com/flatcar/flatcar-socials-scripts.git"
+pipx ensurepath
 ```
+
+If `ensurepath` changes `PATH`, open a new terminal before checking the
+installation:
+
+```bash
+pipx list
+flatcar-socials --help
+```
+
+The installed package is `flatcar-socials-scripts`; its executable is
+`flatcar-socials`. Use the package name for pipx management commands, and
+the executable's `--help` for full CLI usage.
+
+The Git URL follows the default branch. Append `@<tag-or-commit>` to the URL
+to select a fixed revision; upgrades and reinstalls keep that revision.
 
 <details>
 <summary>Alternative: install with pip</summary>
@@ -59,19 +73,40 @@ make setup
 
 </details>
 
+### Upgrade or reinstall
+
+Upgrade from the source used during installation:
+
+```bash
+pipx upgrade flatcar-socials-scripts
+```
+
+If Git code changed without a package version bump, or the environment needs
+repair, rebuild it from the recorded installation source and options:
+
+```bash
+pipx reinstall flatcar-socials-scripts
+```
+
+### Uninstall
+
+```bash
+pipx uninstall flatcar-socials-scripts
+```
+
+This removes the isolated environment and command, not your CSV reports or
+configuration files. `pipx list` shows the remaining installed tools.
+
 ## ⚡ Quick Start
 
 Copy-paste these commands and substitute your own values:
 
 ```bash
-# 1. Install
-pipx install git+https://github.com/flatcar/flatcar-socials-scripts.git
-
-# 2. Set your credentials
+# 1. Set your credentials
 export DISCORD_BOT_TOKEN="your-bot-token-here"
 export DISCORD_GUILD_ID="123456789012345678"
 
-# 3. Run — scrapes the last 6 months with monthly buckets, writes
+# 2. Run, scrapes the last 6 months with monthly buckets, writes
 #    server stats + per-user breakdown (including silent members)
 flatcar-socials discord \
   --user-stats discord_users.csv \
@@ -111,10 +146,8 @@ flatcar-socials discord \
 
 ### Prerequisites
 
-1. **Python 3.12+** installed
-2. **[pipx](https://pipx.pypa.io/)** (recommended) or pip
-3. A **Discord bot token** — create one at the [Discord Developer Portal](https://discord.com/developers/applications) (for Discord scraping)
-4. A **Matrix access token** — generate one from your Matrix client (for Matrix scraping)
+1. A **Discord bot token**, create one at the [Discord Developer Portal](https://discord.com/developers/applications) (for Discord scraping)
+2. A **Matrix access token**, generate one from your Matrix client (for Matrix scraping)
 
 ### Setting Up a Discord Bot
 
@@ -133,9 +166,6 @@ flatcar-socials discord \
 ### Running the CLI
 
 ```bash
-# Install the tool
-pipx install git+https://github.com/flatcar/flatcar-socials-scripts.git
-
 # See all available commands
 flatcar-socials --help
 
