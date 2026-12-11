@@ -1,3 +1,10 @@
+## [2.0.3](https://github.com/flatcar/flatcar-socials-scripts/compare/v2.0.2...v2.0.3) (2026-12-11)
+
+### Bug Fixes
+
+* add missing targets to .PHONY in Makefile ([9982167](https://github.com/flatcar/flatcar-socials-scripts/commit/998216744f6925147b5c6c76a3079d13c986fc39))
+* **ci:** release as flatcar-infra so semantic-release can push to main ([7e8bbab](https://github.com/flatcar/flatcar-socials-scripts/commit/7e8bbab43cd0e9bd06fbcc6690bc26d6d9f30361))
+
 ## [2.0.2](https://github.com/flatcar/flatcar-socials-scripts/compare/v2.0.1...v2.0.2) (2026-06-08)
 
 
